@@ -1,0 +1,79 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Nhập kho từ Excel</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 12px; width: 360px; }
+      textarea { width: 100%; height: 140px; }
+      label { display:block; margin: 6px 0 2px; font-size: 12px; }
+      select, input[type="number"] { width: 100%; height: 30px; }
+      .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .muted { color: #777; font-size: 12px; }
+      button { margin-top: 10px; width: 100%; height: 36px; }
+      .small { font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <h3 style="margin:0 0 8px">Dán dữ liệu từ Excel</h3>
+    <p class="muted">Sao chép các hàng trong sheet “BẢNG GIÁ”, rồi dán vào đây (giữ nguyên cột).</p>
+    <textarea id="paste"></textarea>
+
+    <div class="row">
+      <div>
+        <label>Bỏ qua hàng tiêu đề?</label>
+        <select id="skipHeader">
+          <option value="1" selected>Có (bắt đầu từ hàng 2)</option>
+          <option value="0">Không</option>
+        </select>
+      </div>
+      <div>
+        <label>Bắt đầu từ hàng</label>
+        <input id="startRow" type="number" min="1" value="2" />
+      </div>
+    </div>
+
+    <hr>
+
+    <p class="small muted">Ánh xạ cột (theo thứ tự cột bạn dán):</p>
+    <div class="row">
+      <div>
+        <label>Tên thực phẩm</label>
+        <select id="col-name"></select>
+      </div>
+      <div>
+        <label>Số lượng</label>
+        <select id="col-qty"></select>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>Giá</label>
+        <select id="col-price"></select>
+      </div>
+      <div>
+        <label>Nhà cung cấp</label>
+        <select id="col-supplier"></select>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>Hạn sử dụng</label>
+        <select id="col-expiry"></select>
+      </div>
+      <div>
+        <label>Điều kiện bảo quản</label>
+        <select id="col-preserved"></select>
+      </div>
+    </div>
+    <div>
+      <label>Ngày nhập kho (nếu có cột)</label>
+      <select id="col-date"></select>
+    </div>
+
+    <button id="run">Chạy nhập</button>
+    <p id="status" class="small muted"></p>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
